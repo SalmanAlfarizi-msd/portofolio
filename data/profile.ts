@@ -18,7 +18,7 @@ export const profile = {
    * Link Spotify. Playlist/album/lagu → tampil pemutar embed.
    * Profil user → tampil kartu dengan tombol ke Spotify.
    */
-  spotifyPlaylist: "https://open.spotify.com/user/31bvdeyn3tejht77256ashtoxp4y",
+  spotifyPlaylist: "https://open.spotify.com/artist/1Xyo4u8uXC1ZmMpatF05PJ",
 };
 
 export type SocialKey =

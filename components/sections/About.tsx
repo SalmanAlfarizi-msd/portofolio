@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { animate, useInView } from "motion/react";
 import {
   Award,
@@ -246,7 +246,6 @@ function Stat({
 
 function MusicCard() {
   const { t } = useI18n();
-  const [load, setLoad] = useState(false);
   const url = profile.spotifyPlaylist.split("?")[0];
   const embeddable =
     /open\.spotify\.com\/(playlist|album|track|artist|show|episode)\//.test(
@@ -271,35 +270,25 @@ function MusicCard() {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="glass mt-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition hover:bg-white/10"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg border border-primary/40 bg-primary/10 px-4 py-2 text-xs font-semibold text-white transition hover:border-primary-light hover:bg-primary/20"
           >
-            <Music2 className="h-3.5 w-3.5" /> {t.about.musicButton}{" "}
+            <Music2 className="h-3.5 w-3.5" /> {t.about.musicButton}
             <ExternalLink className="h-3 w-3" />
           </a>
         )}
       </Reveal>
       <Reveal delay={0.1} className="min-w-0">
         {embed ? (
-          load ? (
+          <div className="overflow-hidden rounded-xl bg-[#121212] shadow-2xl shadow-black/50 ring-1 ring-white/10">
             <iframe
-              title="Spotify playlist"
+              title="Spotify"
               src={embed}
-              className="h-[352px] w-full rounded-2xl"
+              className="block h-[352px] w-full"
               loading="lazy"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             />
-          ) : (
-            <button
-              type="button"
-              onClick={() => setLoad(true)}
-              className="grid h-[352px] w-full place-items-center rounded-2xl bg-gradient-to-br from-[#1db954]/20 to-primary/10 text-sm font-semibold ring-1 ring-white/10 transition hover:from-[#1db954]/30"
-            >
-              <span className="flex items-center gap-2">
-                <Music2 className="h-5 w-5" /> {t.about.musicButton}
-              </span>
-            </button>
-          )
+          </div>
         ) : url ? (
           <SpotifyProfileCard url={url} />
         ) : (
