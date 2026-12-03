@@ -19,7 +19,7 @@ import { useI18n } from "../I18nProvider";
 import { useSound } from "../SoundProvider";
 import { GlitchTitle } from "../ui/GlitchTitle";
 import { Reveal } from "../ui/Reveal";
-import { SocialIcon } from "../ui/SocialIcon";
+import { BrandIcon } from "../ui/SocialIcon";
 import { Turnstile, type TurnstileHandle } from "../ui/Turnstile";
 import { sendContact } from "@/actions/contact";
 import { postComment } from "@/actions/comments";
@@ -248,9 +248,10 @@ function FindMe() {
               rel="noopener noreferrer"
               className="glass spotlight group flex items-center gap-4 rounded-xl p-4 transition-[translate,border-color] duration-500 hover:translate-x-1.5 hover:border-primary/40"
             >
-              <span className="grid h-10 w-10 place-items-center rounded-lg bg-white/5 ring-1 ring-white/10">
-                <SocialIcon name={s.key} className="h-5 w-5" />
-              </span>
+              <BrandIcon
+                name={s.key}
+                className="h-10 w-10 rounded-xl transition-transform duration-300 group-hover:scale-110"
+              />
               <span className="flex-1">
                 <span className="block text-sm font-semibold">{s.label}</span>
                 <span className="block text-xs text-muted">{s.handle}</span>
