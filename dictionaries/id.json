@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "title": "Salman Alfarizi | Full Stack Web Developer",
+    "description": "Portofolio Salman Alfarizi — Full Stack Web Developer & Cybersecurity Enthusiast dari Surabaya. Lihat proyek, sertifikat, dan tech stack saya."
+  },
+  "loader": {
+    "loading": "Memuat aset..."
+  },
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "portfolio": "Portofolio",
+    "contact": "Kontak",
+    "soundOn": "Nyalakan suara",
+    "soundOff": "Matikan suara",
+    "switchLang": "Ganti bahasa",
+    "menu": "Menu"
+  },
+  "hero": {
+    "welcome": "Selamat Datang",
+    "title": "di Portofolio Saya",
+    "roles": [
+      "Full Stack Web Developer",
+      "Cybersecurity Enthusiast",
+      "PHP & JavaScript Developer",
+      "Mahasiswa UPN \"Veteran\" Jatim"
+    ],
+    "intro": "Berawal dari rasa penasaran, sekarang jadi passion. Saya suka membangun aplikasi web dari depan sampai belakang — rapi di tampilan, kuat di server, dan aman dari celah keamanan.",
+    "seeProjects": "Lihat Projek",
+    "contactMe": "Hubungi Saya",
+    "findMe": "Temukan Saya",
+    "dragHint": "Tarik kartunya!",
+    "tapFlip": "ketuk untuk membalik"
+  },
+  "about": {
+    "title": "Tentang Saya",
+    "hi": "Hai, saya",
+    "bio1": "Saya adalah <b>Full Stack Web Developer</b> yang fokus membangun aplikasi web yang fungsional, cepat, dan nyaman dipakai — mulai dari desain antarmuka, logika server, sampai database.",
+    "bio2": "Di luar itu, saya tertarik dengan dunia <b>cybersecurity</b>: memahami cara aplikasi diserang supaya bisa membangun sistem yang lebih aman sejak awal.",
+    "education": "Pendidikan",
+    "experience": "Pengalaman",
+    "stats": {
+      "projects": "Proyek",
+      "projectsSub": "Karya yang dibuat",
+      "certificates": "Sertifikat",
+      "certificatesSub": "Skill yang divalidasi",
+      "awards": "Pencapaian",
+      "awardsSub": "Pencapaian diraih"
+    },
+    "musicTitle1": "Sedikit musik.",
+    "musicTitle2": "Banyak ide.",
+    "musicText": "Musik yang menemani proses saya mengubah ide jadi baris kode. Intip playlist yang sedang sering saya putar.",
+    "musicButton": "Putar di Spotify",
+    "musicEmpty": "Playlist segera hadir.",
+    "musicProfile": "Profil Spotify",
+    "musicProfileSub": "Lihat playlist & lagu favorit saya",
+    "musicOpen": "Buka di Spotify"
+  },
+  "portfolio": {
+    "title": "Portofolio",
+    "tabs": {
+      "projects": "Proyek",
+      "certificates": "Sertifikat",
+      "achievements": "Pencapaian",
+      "techstack": "Tech Stack"
+    },
+    "details": "Detail",
+    "empty": "Segera hadir — sedang dikumpulkan.",
+    "close": "Tutup"
+  },
+  "project": {
+    "back": "Kembali",
+    "projects": "Proyek",
+    "tech": "Teknologi yang Digunakan",
+    "demo": "Live Demo",
+    "source": "Source Code",
+    "notFound": "Proyek tidak ditemukan."
+  },
+  "contact": {
+    "title": "Kontak",
+    "subtitle": "Punya proyek, tawaran kerja, atau sekadar mau ngobrol? Kirim pesan aja ya.",
+    "formTitle": "Kirim Pesan",
+    "name": "Nama",
+    "namePh": "Nama kamu",
+    "email": "Email",
+    "emailPh": "email@kamu.com",
+    "message": "Pesan",
+    "messagePh": "Tulis pesan kamu...",
+    "send": "Kirim Pesan",
+    "sending": "Mengirim...",
+    "findMe": "Temukan Saya"
+  },
+  "comments": {
+    "title": "Komentar",
+    "name": "Nama",
+    "namePh": "Nama kamu",
+    "comment": "Komentar",
+    "commentPh": "Tulis komentar kamu di sini...",
+    "photo": "Foto Profil (opsional)",
+    "pickPhoto": "Pilih Foto Profil",
+    "photoHint": "Ukuran file maksimal 5 MB (JPG, PNG, WebP)",
+    "send": "Kirim Komentar",
+    "sending": "Mengirim...",
+    "empty": "Belum ada komentar. Jadi yang pertama!",
+    "removePhoto": "Hapus foto"
+  },
+  "validation": {
+    "nameRequired": "Nama wajib diisi",
+    "nameTooLong": "Nama maksimal 50 karakter",
+    "emailInvalid": "Format email tidak valid",
+    "messageShort": "Pesan minimal 10 karakter",
+    "messageLong": "Pesan maksimal 2000 karakter",
+    "commentRequired": "Komentar wajib diisi",
+    "commentLong": "Komentar maksimal 500 karakter",
+    "fileTooBig": "Ukuran foto maksimal 5 MB",
+    "fileType": "Foto harus JPG, PNG, atau WebP"
+  },
+  "result": {
+    "contactOk": "Pesan terkirim! Saya akan membalas secepatnya.",
+    "commentOk": "Komentar berhasil dikirim. Terima kasih!",
+    "captcha": "Verifikasi anti-bot gagal. Coba lagi.",
+    "rateLimited": "Terlalu banyak percobaan. Coba lagi nanti.",
+    "invalid": "Data tidak valid. Periksa kembali isian kamu.",
+    "badWords": "Komentar mengandung kata yang tidak pantas.",
+    "badFile": "File foto tidak valid.",
+    "error": "Terjadi kesalahan. Coba lagi nanti."
+  },
+  "footer": {
+    "made": "Dibuat dengan Next.js & Three.js"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "back": "Kembali ke beranda"
+  }
+}

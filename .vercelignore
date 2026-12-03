@@ -1,0 +1,18 @@
+# File yang TIDAK ikut di-upload ke Vercel
+.env*
+!.env.example
+env.local.template
+node_modules
+.next
+.vercel
+*.mp4
+test-results
+playwright-report
+blob-report
+_github
+*outputs
+PRD_*.md
+jalankan.bat
+deploy.bat
+deploy-vercel.bat
+deploy-log.txt

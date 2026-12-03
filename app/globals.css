@@ -1,0 +1,415 @@
+@import "tailwindcss";
+
+@theme {
+  --color-space-950: #03050c;
+  --color-space-900: #05070f;
+  --color-space-800: #0a1230;
+  --color-primary: #2f6bff;
+  --color-primary-light: #60a5fa;
+  --color-muted: #94a3b8;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--color-space-950);
+  scrollbar-color: #1e2a55 transparent;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Latar gradien di lapisan fixed tersendiri (background-attachment: fixed bikin patah-patah di iPhone) */
+.space-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  pointer-events: none;
+  height: 100lvh;
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 70% 0%,
+      rgba(47, 107, 255, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 0% 60%,
+      rgba(37, 56, 140, 0.22),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-space-900) 0%,
+      var(--color-space-800) 55%,
+      var(--color-space-900) 100%
+    );
+}
+
+/* Di layar sentuh: kurangi efek berat (blur kaca) supaya scroll tetap mulus */
+@media (pointer: coarse) {
+  .glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  nav.glass {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(8, 14, 38, 0.94);
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  color: #fff;
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(47, 107, 255, 0.45);
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@utility text-gradient {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa 60%, #93c5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility section {
+  position: relative;
+  scroll-margin-top: 6rem;
+  padding-block: 6rem;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Efek glitch judul */
+.glitch {
+  position: relative;
+}
+.glitch[data-glitching="true"]::before,
+.glitch[data-glitching="true"]::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.glitch[data-glitching="true"]::before {
+  color: #60a5fa;
+  transform: translate(-3px, 0);
+  clip-path: inset(10% 0 55% 0);
+  animation: glitch-a 0.35s steps(2) infinite;
+  opacity: 0.8;
+}
+.glitch[data-glitching="true"]::after {
+  color: #f43f5e;
+  transform: translate(3px, 0);
+  clip-path: inset(60% 0 8% 0);
+  animation: glitch-b 0.3s steps(2) infinite;
+  opacity: 0.7;
+}
+@keyframes glitch-a {
+  0% {
+    clip-path: inset(10% 0 55% 0);
+  }
+  50% {
+    clip-path: inset(40% 0 30% 0);
+  }
+  100% {
+    clip-path: inset(70% 0 5% 0);
+  }
+}
+@keyframes glitch-b {
+  0% {
+    clip-path: inset(60% 0 8% 0);
+  }
+  50% {
+    clip-path: inset(5% 0 75% 0);
+  }
+  100% {
+    clip-path: inset(30% 0 45% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   INTERAKSI: spotlight, tilt, magnetic, shine, cursor
+   ============================================================ */
+
+/* Cahaya lembut yang mengikuti mouse di dalam kartu */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(96, 165, 250, 0.14),
+    transparent 45%
+  );
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(147, 197, 253, 0.65),
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.spotlight:hover::before,
+.spotlight:hover::after,
+.spotlight[data-touch="true"]::before,
+.spotlight[data-touch="true"]::after {
+  opacity: 1;
+}
+
+/* Layar sentuh: kartu yang ada di tengah layar menyala lembut */
+@media (pointer: coarse) {
+  .spotlight {
+    transition:
+      border-color 0.5s,
+      box-shadow 0.5s,
+      translate 0.5s,
+      scale 0.2s;
+  }
+  .spotlight[data-inview="true"] {
+    border-color: rgba(96, 165, 250, 0.35);
+    box-shadow: 0 10px 40px -12px rgba(47, 107, 255, 0.35);
+  }
+  .spotlight[data-inview="true"]:not([data-touch="true"])::after {
+    opacity: 0.8;
+    --mx: 50%;
+    --my: 0%;
+  }
+}
+
+/* Kartu miring 3D (nilai di-set lewat JS) */
+.tilt {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  transform: perspective(1000px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg)) translateZ(0);
+  transition:
+    transform 0.6s var(--ease-out),
+    translate 0.5s var(--ease-out),
+    border-color 0.4s,
+    box-shadow 0.5s,
+    background-color 0.4s;
+  will-change: transform;
+}
+.tilt[data-tilting="true"] {
+  transition:
+    transform 0.15s ease-out,
+    translate 0.5s var(--ease-out),
+    border-color 0.4s,
+    box-shadow 0.5s,
+    background-color 0.4s;
+}
+
+/* Tombol magnet */
+.magnetic {
+  transform: translate3d(var(--mgx, 0px), var(--mgy, 0px), 0);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.2s,
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.magnetic[data-pulling="true"] {
+  transition:
+    transform 0.15s ease-out,
+    scale 0.2s,
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+/* Kilau yang menyapu tombol saat hover */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.shine:hover::after {
+  transform: translateX(120%) skewX(-20deg);
+}
+
+/* Efek tekan */
+.press:active {
+  scale: 0.96;
+}
+
+/* Kursor custom (hanya perangkat dengan mouse) */
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 200;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #fff;
+}
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid rgba(147, 197, 253, 0.7);
+  transition:
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s,
+    border-color 0.3s,
+    opacity 0.3s;
+}
+.cursor-ring[data-hover="true"] {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: rgba(47, 107, 255, 0.12);
+  border-color: rgba(147, 197, 253, 0.9);
+}
+.cursor-ring[data-down="true"] {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+}
+
+/* Marquee tak berujung */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt,
+  .magnetic {
+    transform: none !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}

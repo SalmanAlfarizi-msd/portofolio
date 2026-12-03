@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "title": "Salman Alfarizi | Full Stack Web Developer",
+    "description": "Portfolio of Salman Alfarizi — Full Stack Web Developer & Cybersecurity Enthusiast based in Surabaya, Indonesia. Explore my projects, certificates, and tech stack."
+  },
+  "loader": {
+    "loading": "Loading assets..."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "portfolio": "Portfolio",
+    "contact": "Contact",
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off",
+    "switchLang": "Switch language",
+    "menu": "Menu"
+  },
+  "hero": {
+    "welcome": "Welcome to",
+    "title": "My Portfolio",
+    "roles": [
+      "Full Stack Web Developer",
+      "Cybersecurity Enthusiast",
+      "PHP & JavaScript Developer",
+      "Informatics Student @ UPN \"Veteran\" East Java"
+    ],
+    "intro": "It started with curiosity and became a passion. I love building web apps end to end — clean on the surface, solid on the server, and secure against vulnerabilities.",
+    "seeProjects": "See Projects",
+    "contactMe": "Contact Me",
+    "findMe": "Find Me",
+    "dragHint": "Drag the card!",
+    "tapFlip": "tap to flip"
+  },
+  "about": {
+    "title": "About Me",
+    "hi": "Hi, I'm",
+    "bio1": "I'm a <b>Full Stack Web Developer</b> focused on building web apps that are functional, fast, and pleasant to use — from interface design and server logic to the database.",
+    "bio2": "Beyond that, I'm into <b>cybersecurity</b>: understanding how applications get attacked so I can build systems that are secure from day one.",
+    "education": "Education",
+    "experience": "Experience",
+    "stats": {
+      "projects": "Projects",
+      "projectsSub": "Things I've built",
+      "certificates": "Certificates",
+      "certificatesSub": "Validated skills",
+      "awards": "Achievements",
+      "awardsSub": "Milestones reached"
+    },
+    "musicTitle1": "A little music.",
+    "musicTitle2": "A lot of ideas.",
+    "musicText": "The soundtrack behind turning ideas into lines of code. Take a peek at what I've been playing on repeat.",
+    "musicButton": "Play on Spotify",
+    "musicEmpty": "Playlist coming soon.",
+    "musicProfile": "Spotify Profile",
+    "musicProfileSub": "See my playlists & favorite tracks",
+    "musicOpen": "Open in Spotify"
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "tabs": {
+      "projects": "Projects",
+      "certificates": "Certificates",
+      "achievements": "Achievements",
+      "techstack": "Tech Stack"
+    },
+    "details": "Details",
+    "empty": "Coming soon — still being collected.",
+    "close": "Close"
+  },
+  "project": {
+    "back": "Back",
+    "projects": "Projects",
+    "tech": "Technologies Used",
+    "demo": "Live Demo",
+    "source": "Source Code",
+    "notFound": "Project not found."
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Got a project, a job offer, or just want to chat? Drop me a message.",
+    "formTitle": "Send a Message",
+    "name": "Name",
+    "namePh": "Your name",
+    "email": "Email",
+    "emailPh": "you@email.com",
+    "message": "Message",
+    "messagePh": "Write your message...",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "findMe": "Find Me"
+  },
+  "comments": {
+    "title": "Comments",
+    "name": "Name",
+    "namePh": "Your name",
+    "comment": "Comment",
+    "commentPh": "Write your comment here...",
+    "photo": "Profile Photo (optional)",
+    "pickPhoto": "Choose Profile Photo",
+    "photoHint": "Max file size 5 MB (JPG, PNG, WebP)",
+    "send": "Post Comment",
+    "sending": "Posting...",
+    "empty": "No comments yet. Be the first!",
+    "removePhoto": "Remove photo"
+  },
+  "validation": {
+    "nameRequired": "Name is required",
+    "nameTooLong": "Name must be at most 50 characters",
+    "emailInvalid": "Invalid email address",
+    "messageShort": "Message must be at least 10 characters",
+    "messageLong": "Message must be at most 2000 characters",
+    "commentRequired": "Comment is required",
+    "commentLong": "Comment must be at most 500 characters",
+    "fileTooBig": "Photo must be 5 MB or smaller",
+    "fileType": "Photo must be JPG, PNG, or WebP"
+  },
+  "result": {
+    "contactOk": "Message sent! I'll get back to you soon.",
+    "commentOk": "Comment posted. Thank you!",
+    "captcha": "Anti-bot verification failed. Please try again.",
+    "rateLimited": "Too many attempts. Please try again later.",
+    "invalid": "Invalid data. Please check your input.",
+    "badWords": "Your comment contains inappropriate words.",
+    "badFile": "Invalid photo file.",
+    "error": "Something went wrong. Please try again later."
+  },
+  "footer": {
+    "made": "Built with Next.js & Three.js"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  }
+}

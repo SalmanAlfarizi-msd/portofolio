@@ -1,0 +1,70 @@
+import {
+  siHtml5,
+  siCss,
+  siJavascript,
+  siTypescript,
+  siPhp,
+  siMysql,
+  siReact,
+  siNextdotjs,
+  siTailwindcss,
+  siThreedotjs,
+  siNodedotjs,
+  siSupabase,
+  siPostgresql,
+  siPython,
+  siGit,
+  siGithub,
+  siLaragon,
+  siKalilinux,
+  siBurpsuite,
+  siWireshark,
+  siVercel,
+  siFigma,
+  siNestjs,
+  siBootstrap,
+  siChartdotjs,
+  siSqlite,
+  siZod,
+} from "simple-icons";
+
+type SimpleIcon = { title: string; path: string; hex: string };
+
+export type Tech = { name: string; path: string; hex: string };
+
+const toTech = (icon: SimpleIcon, name?: string): Tech => ({
+  name: name ?? icon.title,
+  path: icon.path,
+  hex: `#${icon.hex}`,
+});
+
+/** TODO: tambah/kurangi sesuai skill kamu. */
+export const techStack: Tech[] = [
+  toTech(siHtml5, "HTML5"),
+  toTech(siCss, "CSS"),
+  toTech(siJavascript),
+  toTech(siTypescript),
+  toTech(siPhp),
+  toTech(siMysql),
+  toTech(siReact),
+  toTech(siNextdotjs, "Next.js"),
+  toTech(siTailwindcss, "Tailwind CSS"),
+  toTech(siBootstrap),
+  toTech(siChartdotjs, "Chart.js"),
+  toTech(siThreedotjs, "Three.js"),
+  toTech(siNodedotjs, "Node.js"),
+  toTech(siNestjs, "NestJS"),
+  toTech(siSupabase),
+  toTech(siPostgresql),
+  toTech(siSqlite),
+  toTech(siZod),
+  toTech(siPython),
+  toTech(siGit),
+  toTech(siGithub),
+  toTech(siLaragon),
+  toTech(siKalilinux, "Kali Linux"),
+  toTech(siBurpsuite, "Burp Suite"),
+  toTech(siWireshark),
+  toTech(siVercel),
+  toTech(siFigma),
+];
