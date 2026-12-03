@@ -12,7 +12,7 @@ import {
 import { useI18n } from "../I18nProvider";
 import { scrollToId } from "../SmoothScroll";
 import { TypingText } from "../ui/TypingText";
-import { SocialIcon } from "../ui/SocialIcon";
+import { BrandIcon } from "../ui/SocialIcon";
 import { LanyardSlot } from "../three/LanyardSlot";
 import { socials } from "@/data/profile";
 
@@ -188,9 +188,9 @@ export function Hero() {
                   rel="noopener noreferrer"
                   aria-label={s.label}
                   data-magnet="0.45"
-                  className="glass magnetic press grid h-9 w-9 place-items-center rounded-full text-white/70 transition-colors duration-300 hover:border-primary/50 hover:bg-primary/20 hover:text-white"
+                  className="magnetic press block rounded-xl transition-transform duration-300 hover:-translate-y-0.5"
                 >
-                  <SocialIcon name={s.key} className="h-4 w-4" />
+                  <BrandIcon name={s.key} className="h-9 w-9 rounded-xl" />
                 </a>
               </motion.span>
             ))}
