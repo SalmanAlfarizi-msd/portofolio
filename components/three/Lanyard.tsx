@@ -247,7 +247,29 @@ function Band({
     }
   });
 
+  // Selama kartu ditarik, teks di belakangnya tidak ikut ter-blok.
+  useEffect(() => {
+    if (!dragged) return;
+    const body = document.body.style;
+    const prev = body.userSelect;
+    body.userSelect = "none";
+    body.setProperty("-webkit-user-select", "none");
+    window.getSelection()?.removeAllRanges();
+    const end = () => drag(false);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("blur", end);
+    return () => {
+      body.userSelect = prev;
+      body.removeProperty("-webkit-user-select");
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("blur", end);
+    };
+  }, [dragged]);
+
   const onDown = (e: ThreeEvent<PointerEvent>) => {
+    e.stopPropagation();
+    e.nativeEvent.preventDefault(); // cegah mousedown → seleksi teks
+    window.getSelection()?.removeAllRanges();
     (e.target as Element).setPointerCapture(e.pointerId);
     drag(
       new THREE.Vector3()

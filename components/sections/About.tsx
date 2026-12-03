@@ -279,7 +279,16 @@ function MusicCard() {
       </Reveal>
       <Reveal delay={0.1} className="min-w-0">
         {embed ? (
-          <div className="overflow-hidden rounded-xl bg-[#121212] shadow-2xl shadow-black/50 ring-1 ring-white/10">
+          <div className="relative overflow-hidden rounded-xl bg-[#0b1636] shadow-2xl shadow-primary/30 ring-1 ring-primary/40">
+            {/* Lapisan warna biru mengikuti tema web (klik tetap tembus ke pemutar) */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-br from-[#1d4ed8] via-[#1e3a8a] to-[#0b1636] opacity-80 mix-blend-color"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-br from-[#3b82f6]/25 to-transparent mix-blend-screen"
+            />
             <iframe
               title="Spotify"
               src={embed}
