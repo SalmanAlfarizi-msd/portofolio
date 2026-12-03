@@ -244,6 +244,16 @@ function Stat({
   );
 }
 
+// Posisi & ukuran sampul di embed Spotify (tinggi 352px): offset ±3.2% lebar
+// (min 16px), sisi ±22.4% lebar (min 112px).
+const ART_POS = "max(16px,3.2cqw)";
+const ART_SIZE = "max(112px,22.4cqw)";
+const ARTWORK_HOLE: React.CSSProperties = {
+  WebkitMask: `linear-gradient(#000 0 0) ${ART_POS} ${ART_POS}/${ART_SIZE} ${ART_SIZE} no-repeat, linear-gradient(#000 0 0)`,
+  WebkitMaskComposite: "xor",
+  mask: `linear-gradient(#000 0 0) ${ART_POS} ${ART_POS}/${ART_SIZE} ${ART_SIZE} no-repeat exclude, linear-gradient(#000 0 0)`,
+};
+
 function MusicCard() {
   const { t } = useI18n();
   const url = profile.spotifyPlaylist.split("?")[0];
@@ -279,15 +289,13 @@ function MusicCard() {
       </Reveal>
       <Reveal delay={0.1} className="min-w-0">
         {embed ? (
-          <div className="relative overflow-hidden rounded-xl bg-[#0b1636] shadow-2xl shadow-primary/30 ring-1 ring-primary/40">
-            {/* Lapisan warna biru mengikuti tema web (klik tetap tembus ke pemutar) */}
+          <div className="@container relative overflow-hidden rounded-xl bg-[#0b1636] shadow-2xl shadow-primary/30 ring-1 ring-primary/40">
+            {/* Lapisan warna biru mengikuti tema web. Area foto artis dilubangi
+                supaya warnanya tetap asli; klik tetap tembus ke pemutar. */}
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-br from-[#1d4ed8] via-[#1e3a8a] to-[#0b1636] opacity-80 mix-blend-color"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-br from-[#3b82f6]/25 to-transparent mix-blend-screen"
+              className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-br from-[#1d4ed8] via-[#1e3a8a] to-[#0b1636] opacity-85 mix-blend-color"
+              style={ARTWORK_HOLE}
             />
             <iframe
               title="Spotify"
