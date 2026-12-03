@@ -57,11 +57,11 @@ Gambar taruh di `public/` (mis. `public/images/profile.png`, `public/projects/ta
 
 ## 4. Deploy ke Vercel
 
-1. Push folder ini ke GitHub (repo baru).
-2. vercel.com → **Add New Project** → pilih repo → Framework otomatis Next.js.
-3. Isi semua **Environment Variables** dari `.env.example` → **Deploy**.
-4. Setelah dapat alamat `xxx.vercel.app`, isi `NEXT_PUBLIC_SITE_URL` dengan alamat itu → Redeploy.
-5. Cek nilai keamanan di https://securityheaders.com dan https://developer.mozilla.org/observatory.
+Repo ini sudah tersambung ke project Vercel **salman-alfarizi**. Setiap `git push` ke branch `main` otomatis membangun dan menayangkan versi terbaru di https://salman-alfarizi.vercel.app.
+
+- Cara cepat dari Windows: klik dua kali `push-github.bat` (commit + push semua perubahan).
+- Environment variables diatur di Vercel → Project → Settings → Environment Variables (lihat `.env.example`).
+- Cek nilai keamanan di https://securityheaders.com dan https://developer.mozilla.org/observatory.
 
 ## 5. Perintah
 
