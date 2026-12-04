@@ -60,6 +60,7 @@ Gambar taruh di `public/` (mis. `public/images/profile.png`, `public/projects/ta
 Repo ini sudah tersambung ke project Vercel **salman-alfarizi**. Setiap `git push` ke branch `main` otomatis membangun dan menayangkan versi terbaru di https://salman-alfarizi.vercel.app.
 
 - Cara cepat dari Windows: klik dua kali `push-github.bat` (commit + push semua perubahan).
+- Email form kontak & notifikasi komentar dikirim lewat Resend (`RESEND_API_KEY`); komentar, rate limit, dan token anti-bot disimpan di Upstash Redis (`KV_REST_API_*`).
 - Environment variables diatur di Vercel → Project → Settings → Environment Variables (lihat `.env.example`).
 - Cek nilai keamanan di https://securityheaders.com dan https://developer.mozilla.org/observatory.
 
