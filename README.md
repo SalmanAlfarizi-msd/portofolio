@@ -61,6 +61,7 @@ Repo ini sudah tersambung ke project Vercel **salman-alfarizi**. Setiap `git pus
 
 - Cara cepat dari Windows: klik dua kali `push-github.bat` (commit + push semua perubahan).
 - Email form kontak & notifikasi komentar dikirim lewat Resend (`RESEND_API_KEY`); komentar, rate limit, dan token anti-bot disimpan di Upstash Redis (`KV_REST_API_*`).
+- Statistik pengunjung: Vercel → Project → **Analytics** (jumlah pengunjung, halaman, negara, perangkat, dan asal kunjungan seperti Instagram/LinkedIn).
 - Environment variables diatur di Vercel → Project → Settings → Environment Variables (lihat `.env.example`).
 - Cek nilai keamanan di https://securityheaders.com dan https://developer.mozilla.org/observatory.
 
