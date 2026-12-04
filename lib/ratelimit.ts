@@ -1,12 +1,8 @@
 import "server-only";
 import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
+import { redis } from "./redis";
 
 type Limiter = { limit: (key: string) => Promise<{ success: boolean }> };
-
-const hasUpstash = !!(
-  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
-);
 
 /** Fallback untuk development lokal (memori proses). Di Vercel wajib pakai Upstash. */
 export function memoryLimiter(max: number, windowMs: number): Limiter {
@@ -14,6 +10,8 @@ export function memoryLimiter(max: number, windowMs: number): Limiter {
   return {
     async limit(key) {
       const now = Date.now();
+      // batasi ukuran peta supaya tidak bisa dipakai menghabiskan memori
+      if (hits.size > 5000) hits.clear();
       const list = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
       if (list.length >= max) {
         hits.set(key, list);
@@ -32,7 +30,7 @@ function make(
   window: `${number} h` | `${number} m`,
   windowMs: number,
 ): Limiter {
-  if (!hasUpstash) {
+  if (!redis) {
     if (process.env.NODE_ENV === "production")
       console.warn(
         `[ratelimit] Upstash belum dikonfigurasi — memakai limiter memori untuk "${prefix}".`,
@@ -40,7 +38,7 @@ function make(
     return memoryLimiter(max, windowMs);
   }
   return new Ratelimit({
-    redis: Redis.fromEnv(),
+    redis,
     limiter: Ratelimit.slidingWindow(max, window),
     prefix: `portfolio:${prefix}`,
     analytics: false,
@@ -49,3 +47,4 @@ function make(
 
 export const contactLimiter = make("contact", 3, "1 h", 60 * 60 * 1000);
 export const commentLimiter = make("comment", 5, "1 h", 60 * 60 * 1000);
+export const tokenLimiter = make("token", 30, "1 h", 60 * 60 * 1000);

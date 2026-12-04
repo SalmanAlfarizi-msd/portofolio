@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import {
+  useCallback,
   useEffect,
   useImperativeHandle,
   useRef,
@@ -22,9 +23,11 @@ declare global {
 
 export type TurnstileHandle = { reset: () => void };
 
-// Site key uji Cloudflare (selalu lolos) dipakai kalau env belum diisi.
-const SITE_KEY =
-  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+import { getFormToken } from "@/actions/formtoken";
+
+// Kalau kunci Turnstile asli belum diisi, form memakai token anti-bot buatan
+// server (sekali pakai + minimal waktu isi), tanpa widget pihak ketiga.
+const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
 export function Turnstile({
   nonce,
@@ -43,15 +46,28 @@ export function Turnstile({
     () => typeof window !== "undefined" && !!window.turnstile,
   );
 
+  const fetchToken = useCallback(() => {
+    onToken(null);
+    getFormToken()
+      .then((t) => onToken(t))
+      .catch(() => onToken(null));
+  }, [onToken]);
+
   useImperativeHandle(ref, () => ({
     reset: () => {
+      if (!SITE_KEY) return fetchToken();
       if (id.current && window.turnstile) window.turnstile.reset(id.current);
       onToken(null);
     },
   }));
 
   useEffect(() => {
-    if (!ready || !box.current || !window.turnstile || id.current) return;
+    if (!SITE_KEY) fetchToken();
+  }, [fetchToken]);
+
+  useEffect(() => {
+    if (!SITE_KEY || !ready || !box.current || !window.turnstile || id.current)
+      return;
     id.current = window.turnstile.render(box.current, {
       sitekey: SITE_KEY,
       theme: "dark",
@@ -67,6 +83,8 @@ export function Turnstile({
       id.current = null;
     };
   }, [ready, locale, onToken]);
+
+  if (!SITE_KEY) return null;
 
   return (
     <>

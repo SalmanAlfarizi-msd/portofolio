@@ -4,6 +4,10 @@ import { desc, eq } from "drizzle-orm";
 import { createClient } from "@supabase/supabase-js";
 import { db } from "./db";
 import { comments } from "./db/schema";
+import { redis } from "./redis";
+
+const REDIS_KEY = "portfolio:comments";
+const MAX_STORED = 300;
 
 export type PublicComment = {
   id: string;
@@ -35,6 +39,15 @@ const mem = (g.__memComments ??= [
 ]);
 
 export async function listComments(limit = 50): Promise<PublicComment[]> {
+  if (!db && redis) {
+    try {
+      const rows = await redis.lrange<PublicComment>(REDIS_KEY, 0, limit - 1);
+      return rows.length ? rows : mem.slice(0, 1); // tampilkan sapaan kalau kosong
+    } catch (err) {
+      console.error("[comments] gagal memuat dari Redis", err);
+      return [];
+    }
+  }
   if (!db) return mem.slice(0, limit);
   try {
     const rows = await db
@@ -82,7 +95,13 @@ export async function insertComment(input: {
       ...input,
       createdAt: new Date().toISOString(),
     };
-    mem.unshift(c);
+    if (redis) {
+      await redis.lpush(REDIS_KEY, c);
+      await redis.ltrim(REDIS_KEY, 0, MAX_STORED - 1);
+    } else {
+      mem.unshift(c);
+      mem.length = Math.min(mem.length, MAX_STORED);
+    }
     return c;
   }
   const [row] = await db.insert(comments).values(input).returning({
