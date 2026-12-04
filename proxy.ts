@@ -43,6 +43,8 @@ function applySecurityHeaders(res: NextResponse, csp: string) {
   );
   res.headers.set("Cross-Origin-Opener-Policy", "same-origin");
   res.headers.set("X-DNS-Prefetch-Control", "off");
+  res.headers.set("Cross-Origin-Resource-Policy", "same-origin");
+  res.headers.set("X-Permitted-Cross-Domain-Policies", "none");
   return res;
 }
 
