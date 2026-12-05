@@ -47,9 +47,9 @@ Gambar taruh di `public/` (mis. `public/images/profile.png`, `public/projects/ta
 
 1. **Supabase** (komentar) → buat project → **SQL Editor** → tempel isi `supabase/setup.sql` → Run.
    Lalu ambil `DATABASE_URL` (Transaction pooler, port 6543), `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
-2. **Resend** (email) → daftar di https://resend.com **pakai email `salmanboyan99@gmail.com`** → menu API Keys →
+2. **Resend** (email) → daftar di https://resend.com **pakai email `email-kamu@gmail.com`** → menu API Keys →
    Create API Key → tempel ke `RESEND_API_KEY` di `.env.local` (dan di Vercel). `CONTACT_TO_EMAIL` sudah diisi
-   `salmanboyan99@gmail.com`: **pesan form kontak dan notifikasi setiap komentar baru** masuk ke email itu.
+   `email-kamu@gmail.com`: **pesan form kontak dan notifikasi setiap komentar baru** masuk ke email itu.
 3. **Upstash** (rate limit) → Create Database (Redis) → salin `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN`.
 4. **Cloudflare Turnstile** (anti-bot) → Add widget → domain: `localhost` + domain Vercel kamu →
    `NEXT_PUBLIC_TURNSTILE_SITE_KEY` & `TURNSTILE_SECRET_KEY`.
