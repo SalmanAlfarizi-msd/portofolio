@@ -44,7 +44,7 @@ git remote remove origin >nul 2>&1
 git remote add origin %REPO%
 git fetch -q origin main >nul 2>&1 && git reset -q --soft origin/main
 git add -A
-git diff --cached --quiet || git commit -q -m "Navbar HP dengan indikator lengkung beranimasi"
+git diff --cached --quiet || git commit -q -m "Navbar HP 4 tab, tombol bahasa di pojok kanan atas"
 
 echo [4/4] Push ke GitHub (kalau muncul jendela login GitHub, login lalu klik Authorize)...
 git remote remove origin >nul 2>&1

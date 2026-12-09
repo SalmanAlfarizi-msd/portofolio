@@ -163,11 +163,10 @@ export function Navbar() {
         className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] will-change-transform md:hidden"
       >
         <ul className="pointer-events-auto relative mx-auto flex max-w-sm items-stretch overflow-hidden rounded-full bg-[#0b1433]/95 px-2 shadow-[inset_0_-2px_0_#3b82f6,0_14px_30px_-8px_rgba(0,0,0,0.7),0_6px_18px_-6px_rgba(59,130,246,0.35)] ring-1 ring-white/10 backdrop-blur-xl">
-          {[...SECTIONS, "lang" as const].map((id) => {
-            const isLang = id === "lang";
-            const isActive = !isLang && isHome && active === id;
-            const Icon = isLang ? Languages : ICONS[id];
-            const label = isLang ? (locale === "id" ? "ID" : "EN") : t.nav[id];
+          {SECTIONS.map((id) => {
+            const isActive = isHome && active === id;
+            const Icon = ICONS[id];
+            const label = t.nav[id];
             const inner = (
               <>
                 {isActive && (
@@ -257,57 +256,52 @@ export function Navbar() {
               "relative flex h-16 w-full flex-col items-center justify-center gap-1 text-white/70 [-webkit-tap-highlight-color:transparent]";
             return (
               <li key={id} className="relative flex-1">
-                {isLang ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      navigator.vibrate?.(8);
-                      switchLang();
-                    }}
-                    aria-label={t.nav.switchLang}
-                    className={cls}
-                  >
-                    {inner}
-                  </button>
-                ) : (
-                  <Link
-                    href={`/${locale}#${id}`}
-                    onClick={(e) => {
-                      blip(660);
-                      navigator.vibrate?.(8);
-                      if (isHome) {
-                        e.preventDefault();
-                        lockUntil.current = Date.now() + 2200;
-                        setActive(id);
-                        scrollToId(id);
-                      }
-                    }}
-                    aria-current={isActive ? "true" : undefined}
-                    className={cls}
-                  >
-                    {inner}
-                  </Link>
-                )}
+                <Link
+                  href={`/${locale}#${id}`}
+                  onClick={(e) => {
+                    blip(660);
+                    navigator.vibrate?.(8);
+                    if (isHome) {
+                      e.preventDefault();
+                      lockUntil.current = Date.now() + 2200;
+                      setActive(id);
+                      scrollToId(id);
+                    }
+                  }}
+                  aria-current={isActive ? "true" : undefined}
+                  className={cls}
+                >
+                  {inner}
+                </Link>
               </li>
             );
           })}
         </ul>
       </motion.nav>
 
-      {/* HP: tombol suara kecil di pojok kanan atas */}
-      <button
+      {/* HP: tombol ganti bahasa di pojok kanan atas */}
+      <motion.button
         type="button"
-        onClick={toggle}
-        aria-label={enabled ? t.nav.soundOff : t.nav.soundOn}
-        aria-pressed={enabled}
-        className="glass fixed right-3 top-3 z-50 grid h-10 w-10 place-items-center rounded-full text-white/80 shadow-lg shadow-black/30 md:hidden"
+        onClick={() => {
+          navigator.vibrate?.(8);
+          switchLang();
+        }}
+        aria-label={t.nav.switchLang}
+        whileTap={{ scale: 0.85 }}
+        transition={{ type: "spring", stiffness: 500, damping: 18 }}
+        className="glass fixed right-3 top-3 z-50 flex h-10 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-white/90 shadow-lg shadow-black/30 [-webkit-tap-highlight-color:transparent] md:hidden"
       >
-        {enabled ? (
-          <Volume2 className="h-4 w-4" />
-        ) : (
-          <VolumeX className="h-4 w-4" />
-        )}
-      </button>
+        <motion.span
+          key={locale}
+          initial={{ rotate: -180, scale: 0.5, opacity: 0 }}
+          animate={{ rotate: 0, scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 300, damping: 18 }}
+          className="grid place-items-center"
+        >
+          <Languages className="h-4 w-4" aria-hidden />
+        </motion.span>
+        {locale === "id" ? "ID" : "EN"}
+      </motion.button>
     </>
   );
 }
