@@ -3,7 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "motion/react";
 import {
   Volume2,
   VolumeX,
@@ -163,75 +170,31 @@ export function Navbar() {
         className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] will-change-transform md:hidden"
       >
         <ul className="pointer-events-auto relative mx-auto flex max-w-sm items-stretch overflow-hidden rounded-full bg-[#0b1433]/95 px-2 shadow-[inset_0_-2px_0_#3b82f6,0_14px_30px_-8px_rgba(0,0,0,0.7),0_6px_18px_-6px_rgba(59,130,246,0.35)] ring-1 ring-white/10 backdrop-blur-xl">
+          <TabHill
+            index={isHome ? SECTIONS.indexOf(active) : -1}
+            count={SECTIONS.length}
+          />
           {SECTIONS.map((id) => {
             const isActive = isHome && active === id;
             const Icon = ICONS[id];
             const label = t.nav[id];
             const inner = (
               <>
-                {isActive && (
-                  <motion.span
-                    layoutId="tab-hill"
-                    aria-hidden
-                    className="pointer-events-none absolute -inset-x-3 bottom-0 top-0"
-                    transition={{
-                      type: "spring",
-                      stiffness: 300,
-                      damping: 30,
-                      mass: 0.9,
-                    }}
-                  >
-                    <svg
-                      viewBox="0 0 100 64"
-                      preserveAspectRatio="none"
-                      className="h-full w-full overflow-visible"
-                    >
-                      <defs>
-                        <linearGradient
-                          id="hill-fill"
-                          x1="0"
-                          y1="0"
-                          x2="0"
-                          y2="1"
-                        >
-                          <stop
-                            offset="0"
-                            stopColor="#3b82f6"
-                            stopOpacity="0.28"
-                          />
-                          <stop
-                            offset="1"
-                            stopColor="#0b1433"
-                            stopOpacity="1"
-                          />
-                        </linearGradient>
-                      </defs>
-                      <path
-                        d="M0 64 C 20 64 22 3 50 3 C 78 3 80 64 100 64 Z"
-                        fill="url(#hill-fill)"
-                      />
-                      <path
-                        d="M0 63 C 20 63 22 3 50 3 C 78 3 80 63 100 63"
-                        fill="none"
-                        stroke="#3b82f6"
-                        strokeWidth="2"
-                        vectorEffect="non-scaling-stroke"
-                        style={{
-                          filter: "drop-shadow(0 0 5px rgba(59,130,246,0.8))",
-                        }}
-                      />
-                    </svg>
-                  </motion.span>
-                )}
                 <motion.span
                   className="relative grid place-items-center"
-                  animate={{ y: isActive ? -3 : 0, scale: isActive ? 1.1 : 1 }}
-                  whileTap={{ scale: 0.8 }}
-                  transition={{ type: "spring", stiffness: 480, damping: 18 }}
+                  animate={{ y: isActive ? -4 : 0, scale: isActive ? 1.12 : 1 }}
+                  whileTap={{ scale: 0.82 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 260,
+                    damping: 16,
+                    mass: 0.8,
+                    delay: isActive ? 0.06 : 0,
+                  }}
                 >
                   <Icon
                     className={cn(
-                      "h-[22px] w-[22px] transition-colors duration-300",
+                      "h-[22px] w-[22px] transition-[color,filter] duration-500 ease-out",
                       isActive &&
                         "text-primary-light drop-shadow-[0_0_6px_rgba(96,165,250,0.7)]",
                     )}
@@ -242,11 +205,16 @@ export function Navbar() {
                 </motion.span>
                 <motion.span
                   className={cn(
-                    "relative text-[10px] font-semibold tracking-wide transition-colors duration-300",
+                    "relative text-[10px] font-semibold tracking-wide transition-colors duration-500 ease-out",
                     isActive ? "text-primary-light" : "text-white/60",
                   )}
-                  animate={{ y: isActive ? -2 : 0 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 24 }}
+                  animate={{ y: isActive ? -3 : 0 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 260,
+                    damping: 20,
+                    delay: isActive ? 0.08 : 0,
+                  }}
                 >
                   {label}
                 </motion.span>
@@ -303,5 +271,86 @@ export function Navbar() {
         {locale === "id" ? "ID" : "EN"}
       </motion.button>
     </>
+  );
+}
+
+/**
+ * "Bukit" penanda tab aktif. Satu elemen yang meluncur dengan pegas;
+ * makin cepat bergerak makin melebar & memendek (efek cair), lalu kembali.
+ */
+function TabHill({ index, count }: { index: number; count: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [w, setW] = useState(0);
+  const x = useSpring(0, { stiffness: 170, damping: 21, mass: 0.95 });
+  const v = useVelocity(x);
+  const scaleX = useTransform(v, [-1800, 0, 1800], [1.45, 1, 1.45]);
+  const scaleY = useTransform(v, [-1800, 0, 1800], [0.78, 1, 0.78]);
+  const ready = useRef(false);
+
+  useEffect(() => {
+    const ul = ref.current?.parentElement;
+    if (!ul) return;
+    const measure = () => {
+      const cs = getComputedStyle(ul);
+      const inner =
+        ul.clientWidth -
+        parseFloat(cs.paddingLeft) -
+        parseFloat(cs.paddingRight);
+      setW(inner / count);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(ul);
+    return () => ro.disconnect();
+  }, [count]);
+
+  useEffect(() => {
+    if (!w || index < 0) return;
+    const target = index * w;
+    if (!ready.current) {
+      x.jump(target);
+      ready.current = true;
+    } else x.set(target);
+  }, [index, w, x]);
+
+  return (
+    <motion.span
+      ref={ref}
+      aria-hidden
+      className="pointer-events-none absolute bottom-0 top-0 origin-bottom"
+      style={{
+        left: `calc(0.5rem - 12px)`,
+        width: w ? w + 24 : 0,
+        x,
+        scaleX,
+        scaleY,
+        opacity: index < 0 || !w ? 0 : 1,
+      }}
+    >
+      <svg
+        viewBox="0 0 100 64"
+        preserveAspectRatio="none"
+        className="h-full w-full overflow-visible"
+      >
+        <defs>
+          <linearGradient id="hill-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#3b82f6" stopOpacity="0.3" />
+            <stop offset="1" stopColor="#0b1433" stopOpacity="1" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 64 C 20 64 22 3 50 3 C 78 3 80 64 100 64 Z"
+          fill="url(#hill-fill)"
+        />
+        <path
+          d="M0 63 C 20 63 22 3 50 3 C 78 3 80 63 100 63"
+          fill="none"
+          stroke="#3b82f6"
+          strokeWidth="2"
+          vectorEffect="non-scaling-stroke"
+          style={{ filter: "drop-shadow(0 0 5px rgba(59,130,246,0.85))" }}
+        />
+      </svg>
+    </motion.span>
   );
 }

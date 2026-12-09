@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { animate } from "motion";
 
 export function SmoothScroll() {
   useEffect(() => {
@@ -35,6 +36,40 @@ export function scrollToId(id: string) {
   if (!el) return;
   const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
   if (lenis) lenis.scrollTo(el, { offset: -80 });
-  else el.scrollIntoView({ behavior: "smooth" });
+  else smoothWindowScroll(el.getBoundingClientRect().top + window.scrollY - 8);
   history.replaceState(null, "", `#${id}`);
+}
+
+let stopCurrent: (() => void) | null = null;
+
+/** Scroll halus berkurva (untuk HP) — durasi menyesuaikan jarak, bisa disela jari. */
+function smoothWindowScroll(target: number) {
+  stopCurrent?.();
+  const from = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const to = Math.max(0, Math.min(target, max));
+  const dist = Math.abs(to - from);
+  if (dist < 2) return;
+  const duration = Math.min(1.1, 0.45 + dist / 4000);
+  const html = document.documentElement;
+  const prevBehavior = html.style.scrollBehavior;
+  html.style.scrollBehavior = "auto";
+  const controls = animate(from, to, {
+    duration,
+    ease: [0.65, 0, 0.35, 1],
+    onUpdate: (y) => window.scrollTo(0, y),
+    onComplete: cleanup,
+  });
+  const cancel = () => controls.stop();
+  window.addEventListener("touchstart", cancel, { passive: true, once: true });
+  window.addEventListener("wheel", cancel, { passive: true, once: true });
+  function cleanup() {
+    html.style.scrollBehavior = prevBehavior;
+    window.removeEventListener("touchstart", cancel);
+    window.removeEventListener("wheel", cancel);
+  }
+  stopCurrent = () => {
+    controls.stop();
+    cleanup();
+  };
 }
