@@ -119,7 +119,7 @@ export default async function RootLayout({
               theme="dark"
               position="bottom-right"
               mobileOffset={{
-                bottom: "calc(4.5rem + env(safe-area-inset-bottom))",
+                bottom: "calc(5.5rem + env(safe-area-inset-bottom))",
               }}
               richColors
               closeButton

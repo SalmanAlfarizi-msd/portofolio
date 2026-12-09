@@ -147,12 +147,12 @@ export function Navbar() {
         </nav>
       </motion.header>
 
-      {/* HP: tab bar di bawah layar (mudah dijangkau jempol), seperti Instagram */}
+      {/* HP: bar kapsul melayang di bawah (mudah dijangkau jempol), gaya Instagram */}
       <nav
         aria-label="Main mobile"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#070c1f]/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden"
       >
-        <ul className="mx-auto flex max-w-md items-stretch justify-around px-1">
+        <ul className="pointer-events-auto mx-auto flex max-w-sm items-center justify-between rounded-full border border-white/10 bg-[#0b1433]/95 p-1.5 shadow-2xl shadow-black/60 ring-1 ring-black/20 backdrop-blur-xl">
           {SECTIONS.map((id) => {
             const isActive = isHome && active === id;
             const Icon = ICONS[id];
@@ -167,29 +167,30 @@ export function Navbar() {
                       scrollToId(id);
                     }
                   }}
+                  aria-label={t.nav[id]}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "press relative flex h-14 flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium transition-colors duration-300",
-                    isActive ? "text-white" : "text-white/50",
+                    "press relative flex h-12 items-center justify-center rounded-full transition-colors duration-300",
+                    isActive ? "text-white" : "text-white/55 active:text-white",
                   )}
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="tab-dot"
-                      className="absolute top-0 h-[3px] w-8 rounded-b-full bg-primary-light"
+                      layoutId="tab-pill"
+                      className="absolute inset-0 rounded-full bg-white/12 ring-1 ring-white/10"
                       transition={{
                         type: "spring",
-                        stiffness: 400,
-                        damping: 32,
+                        stiffness: 420,
+                        damping: 34,
                       }}
                     />
                   )}
                   <Icon
-                    className="h-[22px] w-[22px]"
-                    strokeWidth={isActive ? 2.4 : 1.8}
+                    className="relative h-6 w-6"
+                    strokeWidth={isActive ? 2.5 : 1.9}
+                    fill={isActive && id === "home" ? "currentColor" : "none"}
                     aria-hidden
                   />
-                  {t.nav[id]}
                 </Link>
               </li>
             );
@@ -199,14 +200,12 @@ export function Navbar() {
               type="button"
               onClick={switchLang}
               aria-label={t.nav.switchLang}
-              className="press flex h-14 w-full flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium text-white/50 transition-colors active:text-white"
+              className="press relative flex h-12 w-full items-center justify-center rounded-full text-white/55 transition-colors active:text-white"
             >
-              <Languages
-                className="h-[22px] w-[22px]"
-                strokeWidth={1.8}
-                aria-hidden
-              />
-              {locale === "id" ? "ID" : "EN"}
+              <Languages className="h-6 w-6" strokeWidth={1.9} aria-hidden />
+              <span className="absolute right-[18%] top-1.5 rounded-full bg-primary px-1 text-[8.5px] font-bold leading-[13px] text-white">
+                {locale === "id" ? "ID" : "EN"}
+              </span>
             </button>
           </li>
         </ul>

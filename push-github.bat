@@ -44,7 +44,7 @@ git remote remove origin >nul 2>&1
 git remote add origin %REPO%
 git fetch -q origin main >nul 2>&1 && git reset -q --soft origin/main
 git add -A
-git diff --cached --quiet || git commit -q -m "Bersihkan metadata gambar"
+git diff --cached --quiet || git commit -q -m "Navbar kapsul bawah ala Instagram untuk HP"
 
 echo [4/4] Push ke GitHub (kalau muncul jendela login GitHub, login lalu klik Authorize)...
 git remote remove origin >nul 2>&1
