@@ -37,7 +37,12 @@ if not errorlevel 1 (
 )
 
 echo [3/4] Membuat commit...
-git diff --cached --quiet || git commit -q -m "Portofolio Salman Alfarizi"
+rem Ikut perubahan yang dibuat langsung di GitHub (tanpa force push)
+git remote remove origin >nul 2>&1
+git remote add origin %REPO%
+git fetch -q origin main >nul 2>&1 && git reset -q --soft origin/main
+git add -A
+git diff --cached --quiet || git commit -q -m "Navbar bawah untuk tampilan HP"
 
 echo [4/4] Push ke GitHub (kalau muncul jendela login GitHub, login lalu klik Authorize)...
 git remote remove origin >nul 2>&1
@@ -49,7 +54,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo PUSH OK> push-log.txt
+git log --all --format=%%B | findstr /i /c:"Co-Authored-By: Cl" >nul && (echo PUSH OK - riwayat MASIH KOTOR> push-log.txt) || (echo PUSH OK - bersih> push-log.txt)
 
 echo Vercel otomatis deploy versi terbaru dalam 1-2 menit.
 echo.

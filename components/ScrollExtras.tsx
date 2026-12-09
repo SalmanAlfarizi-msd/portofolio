@@ -48,7 +48,7 @@ export function ScrollExtras() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.6, y: 20 }}
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
-            className="glass magnetic press fixed bottom-5 right-4 z-50 grid h-11 w-11 md:bottom-6 md:left-6 md:right-auto place-items-center rounded-full text-white/80 shadow-lg shadow-black/40 hover:text-white"
+            className="glass magnetic press fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-40 grid h-11 w-11 md:bottom-6 md:left-6 md:right-auto place-items-center rounded-full text-white/80 shadow-lg shadow-black/40 hover:text-white"
             data-magnet="0.4"
           >
             <ArrowUp className="h-4 w-4" />

@@ -10,7 +10,7 @@ test-results
 playwright-report
 blob-report
 _github
-*outputs
+* outputs
 PRD_*.md
 jalankan.bat
 deploy.bat

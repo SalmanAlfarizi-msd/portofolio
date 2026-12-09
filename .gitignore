@@ -50,7 +50,11 @@ next-env.d.ts
 *.mp4
 
 # file lokal (tidak perlu di repo)
-/*outputs/
+/* outputs/
 deploy-log.txt
 push-log.txt
 deploy.bat
+
+# file konfigurasi asisten (tidak ikut repo)
+[Cc][Ll][Aa][Uu][Dd][Ee].md
+.[Cc][Ll][Aa][Uu][Dd][Ee]/

@@ -30,6 +30,7 @@ const jakarta = localFont({
 export const viewport: Viewport = {
   themeColor: "#05070f",
   colorScheme: "dark",
+  viewportFit: "cover", // agar tab bar bawah menghormati area aman iPhone
 };
 
 export async function generateMetadata({
@@ -117,6 +118,9 @@ export default async function RootLayout({
             <Toaster
               theme="dark"
               position="bottom-right"
+              mobileOffset={{
+                bottom: "calc(4.5rem + env(safe-area-inset-bottom))",
+              }}
               richColors
               closeButton
             />
