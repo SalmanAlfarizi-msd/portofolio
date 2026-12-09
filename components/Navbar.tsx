@@ -43,7 +43,9 @@ export function Navbar() {
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
     setScrolled(y > 40);
-    if (Date.now() < lockUntil.current || y < 300) setHidden(false);
+    const atBottom =
+      y + window.innerHeight >= document.documentElement.scrollHeight - 80;
+    if (Date.now() < lockUntil.current || y < 300 || atBottom) setHidden(false);
     else if (y > prev + 4) setHidden(true);
     else if (y < prev - 4) setHidden(false);
   });
@@ -160,99 +162,135 @@ export function Navbar() {
         transition={{ type: "spring", stiffness: 260, damping: 28, mass: 0.9 }}
         className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] will-change-transform md:hidden"
       >
-        <ul className="pointer-events-auto mx-auto flex max-w-sm items-center justify-between rounded-full border border-white/10 bg-[#0b1433]/95 p-1.5 shadow-2xl shadow-black/60 ring-1 ring-black/20 backdrop-blur-xl">
-          {SECTIONS.map((id) => {
-            const isActive = isHome && active === id;
-            const Icon = ICONS[id];
-            return (
-              <li key={id} className="flex-1">
-                <Link
-                  href={`/${locale}#${id}`}
-                  onClick={(e) => {
-                    blip(660);
-                    navigator.vibrate?.(8);
-                    if (isHome) {
-                      e.preventDefault();
-                      lockUntil.current = Date.now() + 1200;
-                      setActive(id);
-                      scrollToId(id);
-                    }
-                  }}
-                  aria-label={t.nav[id]}
-                  aria-current={isActive ? "true" : undefined}
-                  className={cn(
-                    "relative flex h-12 items-center justify-center rounded-full transition-colors duration-300 [-webkit-tap-highlight-color:transparent]",
-                    isActive ? "text-white" : "text-white/55",
-                  )}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="tab-pill"
-                      className="absolute inset-0 rounded-full bg-gradient-to-b from-white/[0.16] to-white/[0.07] ring-1 ring-white/10 shadow-[0_0_18px_rgba(59,130,246,0.25)]"
-                      transition={{
-                        type: "spring",
-                        bounce: 0.22,
-                        duration: 0.55,
-                      }}
-                    />
-                  )}
+        <ul className="pointer-events-auto relative mx-auto flex max-w-sm items-stretch overflow-hidden rounded-full bg-[#0b1433]/95 px-2 shadow-[inset_0_-2px_0_#3b82f6,0_14px_30px_-8px_rgba(0,0,0,0.7),0_6px_18px_-6px_rgba(59,130,246,0.35)] ring-1 ring-white/10 backdrop-blur-xl">
+          {[...SECTIONS, "lang" as const].map((id) => {
+            const isLang = id === "lang";
+            const isActive = !isLang && isHome && active === id;
+            const Icon = isLang ? Languages : ICONS[id];
+            const label = isLang ? (locale === "id" ? "ID" : "EN") : t.nav[id];
+            const inner = (
+              <>
+                {isActive && (
                   <motion.span
-                    className="relative grid place-items-center"
-                    animate={{
-                      scale: isActive ? 1.12 : 1,
-                      y: isActive ? -1 : 0,
+                    layoutId="tab-hill"
+                    aria-hidden
+                    className="pointer-events-none absolute -inset-x-3 bottom-0 top-0"
+                    transition={{
+                      type: "spring",
+                      stiffness: 300,
+                      damping: 30,
+                      mass: 0.9,
                     }}
-                    whileTap={{ scale: 0.78 }}
-                    transition={{ type: "spring", stiffness: 520, damping: 17 }}
                   >
-                    <Icon
-                      className="h-6 w-6 transition-[stroke-width] duration-300"
-                      strokeWidth={isActive ? 2.5 : 1.9}
-                      fill={isActive && id === "home" ? "currentColor" : "none"}
-                      aria-hidden
-                    />
+                    <svg
+                      viewBox="0 0 100 64"
+                      preserveAspectRatio="none"
+                      className="h-full w-full overflow-visible"
+                    >
+                      <defs>
+                        <linearGradient
+                          id="hill-fill"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="0"
+                            stopColor="#3b82f6"
+                            stopOpacity="0.28"
+                          />
+                          <stop
+                            offset="1"
+                            stopColor="#0b1433"
+                            stopOpacity="1"
+                          />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M0 64 C 20 64 22 3 50 3 C 78 3 80 64 100 64 Z"
+                        fill="url(#hill-fill)"
+                      />
+                      <path
+                        d="M0 63 C 20 63 22 3 50 3 C 78 3 80 63 100 63"
+                        fill="none"
+                        stroke="#3b82f6"
+                        strokeWidth="2"
+                        vectorEffect="non-scaling-stroke"
+                        style={{
+                          filter: "drop-shadow(0 0 5px rgba(59,130,246,0.8))",
+                        }}
+                      />
+                    </svg>
                   </motion.span>
-                </Link>
+                )}
+                <motion.span
+                  className="relative grid place-items-center"
+                  animate={{ y: isActive ? -3 : 0, scale: isActive ? 1.1 : 1 }}
+                  whileTap={{ scale: 0.8 }}
+                  transition={{ type: "spring", stiffness: 480, damping: 18 }}
+                >
+                  <Icon
+                    className={cn(
+                      "h-[22px] w-[22px] transition-colors duration-300",
+                      isActive &&
+                        "text-primary-light drop-shadow-[0_0_6px_rgba(96,165,250,0.7)]",
+                    )}
+                    strokeWidth={isActive ? 2.4 : 1.9}
+                    fill={isActive && id === "home" ? "currentColor" : "none"}
+                    aria-hidden
+                  />
+                </motion.span>
+                <motion.span
+                  className={cn(
+                    "relative text-[10px] font-semibold tracking-wide transition-colors duration-300",
+                    isActive ? "text-primary-light" : "text-white/60",
+                  )}
+                  animate={{ y: isActive ? -2 : 0 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 24 }}
+                >
+                  {label}
+                </motion.span>
+              </>
+            );
+            const cls =
+              "relative flex h-16 w-full flex-col items-center justify-center gap-1 text-white/70 [-webkit-tap-highlight-color:transparent]";
+            return (
+              <li key={id} className="relative flex-1">
+                {isLang ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.vibrate?.(8);
+                      switchLang();
+                    }}
+                    aria-label={t.nav.switchLang}
+                    className={cls}
+                  >
+                    {inner}
+                  </button>
+                ) : (
+                  <Link
+                    href={`/${locale}#${id}`}
+                    onClick={(e) => {
+                      blip(660);
+                      navigator.vibrate?.(8);
+                      if (isHome) {
+                        e.preventDefault();
+                        lockUntil.current = Date.now() + 2200;
+                        setActive(id);
+                        scrollToId(id);
+                      }
+                    }}
+                    aria-current={isActive ? "true" : undefined}
+                    className={cls}
+                  >
+                    {inner}
+                  </Link>
+                )}
               </li>
             );
           })}
-          <li className="flex-1">
-            <motion.button
-              type="button"
-              onClick={() => {
-                navigator.vibrate?.(8);
-                switchLang();
-              }}
-              aria-label={t.nav.switchLang}
-              whileTap={{ scale: 0.8 }}
-              transition={{ type: "spring", stiffness: 520, damping: 17 }}
-              className="relative flex h-12 w-full items-center justify-center rounded-full text-white/55 [-webkit-tap-highlight-color:transparent]"
-            >
-              <motion.span
-                key={locale}
-                initial={{ rotate: -180, scale: 0.6, opacity: 0 }}
-                animate={{ rotate: 0, scale: 1, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                className="grid place-items-center"
-              >
-                <Languages className="h-6 w-6" strokeWidth={1.9} aria-hidden />
-              </motion.span>
-              <motion.span
-                key={`b-${locale}`}
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 500,
-                  damping: 15,
-                  delay: 0.1,
-                }}
-                className="absolute right-[18%] top-1.5 rounded-full bg-primary px-1 text-[8.5px] font-bold leading-[13px] text-white"
-              >
-                {locale === "id" ? "ID" : "EN"}
-              </motion.span>
-            </motion.button>
-          </li>
         </ul>
       </motion.nav>
 
