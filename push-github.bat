@@ -25,6 +25,8 @@ git branch -M main >nul 2>&1
 git config user.name >nul 2>&1 || git config user.name "Salman Alfarizi"
 git config user.email >nul 2>&1 || git config user.email "salmanboyan99@gmail.com"
 
+echo     Membersihkan metadata gambar...
+powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\bersihkan-metadata.ps1"
 echo [2/4] Menambahkan file (file rahasia .env.local TIDAK ikut)...
 git add -A
 git ls-files --cached | findstr /r /i "^\.env\.local$ ^\.env$ ^\.vercel/" >nul
@@ -42,7 +44,7 @@ git remote remove origin >nul 2>&1
 git remote add origin %REPO%
 git fetch -q origin main >nul 2>&1 && git reset -q --soft origin/main
 git add -A
-git diff --cached --quiet || git commit -q -m "Navbar bawah untuk tampilan HP"
+git diff --cached --quiet || git commit -q -m "Bersihkan metadata gambar"
 
 echo [4/4] Push ke GitHub (kalau muncul jendela login GitHub, login lalu klik Authorize)...
 git remote remove origin >nul 2>&1
