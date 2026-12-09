@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
@@ -33,6 +33,9 @@ export function Navbar() {
   const router = useRouter();
   const isHome = pathname === `/${locale}`;
   const [active, setActive] = useState<(typeof SECTIONS)[number]>("home");
+  // Saat tab diketuk, blok aktif langsung pindah; observer diabaikan sebentar
+  // supaya blok tidak "lompat-lompat" melewati section lain selama scroll.
+  const lockUntil = useRef(0);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
@@ -40,8 +43,9 @@ export function Navbar() {
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
     setScrolled(y > 40);
-    setHidden(y > 300 && y > prev + 2);
-    if (y < prev - 2) setHidden(false);
+    if (Date.now() < lockUntil.current || y < 300) setHidden(false);
+    else if (y > prev + 4) setHidden(true);
+    else if (y < prev - 4) setHidden(false);
   });
 
   useEffect(() => {
@@ -49,7 +53,8 @@ export function Navbar() {
     const obs = new IntersectionObserver(
       (entries) => {
         for (const e of entries)
-          if (e.isIntersecting) setActive(e.target.id as typeof active);
+          if (e.isIntersecting && Date.now() > lockUntil.current)
+            setActive(e.target.id as typeof active);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
@@ -148,9 +153,12 @@ export function Navbar() {
       </motion.header>
 
       {/* HP: bar kapsul melayang di bawah (mudah dijangkau jempol), gaya Instagram */}
-      <nav
+      <motion.nav
         aria-label="Main mobile"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden"
+        initial={{ y: 110, opacity: 0 }}
+        animate={{ y: hidden ? 110 : 0, opacity: hidden ? 0 : 1 }}
+        transition={{ type: "spring", stiffness: 260, damping: 28, mass: 0.9 }}
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] will-change-transform md:hidden"
       >
         <ul className="pointer-events-auto mx-auto flex max-w-sm items-center justify-between rounded-full border border-white/10 bg-[#0b1433]/95 p-1.5 shadow-2xl shadow-black/60 ring-1 ring-black/20 backdrop-blur-xl">
           {SECTIONS.map((id) => {
@@ -162,54 +170,91 @@ export function Navbar() {
                   href={`/${locale}#${id}`}
                   onClick={(e) => {
                     blip(660);
+                    navigator.vibrate?.(8);
                     if (isHome) {
                       e.preventDefault();
+                      lockUntil.current = Date.now() + 1200;
+                      setActive(id);
                       scrollToId(id);
                     }
                   }}
                   aria-label={t.nav[id]}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "press relative flex h-12 items-center justify-center rounded-full transition-colors duration-300",
-                    isActive ? "text-white" : "text-white/55 active:text-white",
+                    "relative flex h-12 items-center justify-center rounded-full transition-colors duration-300 [-webkit-tap-highlight-color:transparent]",
+                    isActive ? "text-white" : "text-white/55",
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="tab-pill"
-                      className="absolute inset-0 rounded-full bg-white/12 ring-1 ring-white/10"
+                      className="absolute inset-0 rounded-full bg-gradient-to-b from-white/[0.16] to-white/[0.07] ring-1 ring-white/10 shadow-[0_0_18px_rgba(59,130,246,0.25)]"
                       transition={{
                         type: "spring",
-                        stiffness: 420,
-                        damping: 34,
+                        bounce: 0.22,
+                        duration: 0.55,
                       }}
                     />
                   )}
-                  <Icon
-                    className="relative h-6 w-6"
-                    strokeWidth={isActive ? 2.5 : 1.9}
-                    fill={isActive && id === "home" ? "currentColor" : "none"}
-                    aria-hidden
-                  />
+                  <motion.span
+                    className="relative grid place-items-center"
+                    animate={{
+                      scale: isActive ? 1.12 : 1,
+                      y: isActive ? -1 : 0,
+                    }}
+                    whileTap={{ scale: 0.78 }}
+                    transition={{ type: "spring", stiffness: 520, damping: 17 }}
+                  >
+                    <Icon
+                      className="h-6 w-6 transition-[stroke-width] duration-300"
+                      strokeWidth={isActive ? 2.5 : 1.9}
+                      fill={isActive && id === "home" ? "currentColor" : "none"}
+                      aria-hidden
+                    />
+                  </motion.span>
                 </Link>
               </li>
             );
           })}
           <li className="flex-1">
-            <button
+            <motion.button
               type="button"
-              onClick={switchLang}
+              onClick={() => {
+                navigator.vibrate?.(8);
+                switchLang();
+              }}
               aria-label={t.nav.switchLang}
-              className="press relative flex h-12 w-full items-center justify-center rounded-full text-white/55 transition-colors active:text-white"
+              whileTap={{ scale: 0.8 }}
+              transition={{ type: "spring", stiffness: 520, damping: 17 }}
+              className="relative flex h-12 w-full items-center justify-center rounded-full text-white/55 [-webkit-tap-highlight-color:transparent]"
             >
-              <Languages className="h-6 w-6" strokeWidth={1.9} aria-hidden />
-              <span className="absolute right-[18%] top-1.5 rounded-full bg-primary px-1 text-[8.5px] font-bold leading-[13px] text-white">
+              <motion.span
+                key={locale}
+                initial={{ rotate: -180, scale: 0.6, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                className="grid place-items-center"
+              >
+                <Languages className="h-6 w-6" strokeWidth={1.9} aria-hidden />
+              </motion.span>
+              <motion.span
+                key={`b-${locale}`}
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 500,
+                  damping: 15,
+                  delay: 0.1,
+                }}
+                className="absolute right-[18%] top-1.5 rounded-full bg-primary px-1 text-[8.5px] font-bold leading-[13px] text-white"
+              >
                 {locale === "id" ? "ID" : "EN"}
-              </span>
-            </button>
+              </motion.span>
+            </motion.button>
           </li>
         </ul>
-      </nav>
+      </motion.nav>
 
       {/* HP: tombol suara kecil di pojok kanan atas */}
       <button
